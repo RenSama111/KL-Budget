@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>South India Loop — 10-Day Backpacker Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #110903;
+    --bg2: #1c1208;
+    --bg3: #261a0e;
+    --gold: #e89a0e;
+    --gold-light: #f5b93a;
+    --green: #2d7a3a;
+    --green-light: #42aa56;
+    --teal: #0e7d87;
+    --teal-light: #18adb8;
+    --rust: #c43a1a;
+    --text: #f0e8d5;
+    --text-muted: #9a8a72;
+    --border: rgba(232,154,14,0.18);
+    --spice: #8B1A1A;
+    --lotus: #c4405a;
+    --sand: #d4b896;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 15% 25%, rgba(196,58,26,0.06) 0%, transparent 40%),
+      radial-gradient(circle at 85% 70%, rgba(14,125,135,0.06) 0%, transparent 40%),
+      radial-gradient(circle at 50% 55%, rgba(45,122,58,0.04) 0%, transparent 35%);
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rust), var(--gold), var(--green-light), var(--teal-light));
+    width: 0%;
+    z-index: 1000;
+    transition: width 0.1s;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 60px 20px;
+  }
+
+  .header-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 90% 60% at 10% 90%, rgba(196,58,26,0.35) 0%, transparent 55%),
+      radial-gradient(ellipse 70% 50% at 85% 15%, rgba(232,154,14,0.28) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 60% at 50% 50%, rgba(45,122,58,0.15) 0%, transparent 55%),
+      radial-gradient(ellipse 100% 40% at 50% 100%, rgba(196,64,90,0.2) 0%, transparent 50%);
+  }
+
+  .header-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      radial-gradient(circle, rgba(232,154,14,0.18) 1.5px, transparent 1.5px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(ellipse at center, black 25%, transparent 72%);
+  }
+
+  .route-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212,164,58,0.1);
+    border: 1px solid rgba(212,164,58,0.3);
+    border-radius: 30px;
+    padding: 6px 18px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .route-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 9vw, 110px);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -2px;
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .header-sub {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 20px;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .route-flow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 48px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+
+  .route-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .route-node-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+  }
+
+  .route-node-name {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .route-node-days {
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  .route-arrow {
+    color: var(--text-muted);
+    font-size: 18px;
+    margin-bottom: 14px;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: fadeUp 1s ease 0.6s both;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--text-muted), transparent);
+    animation: scrollDown 1.5s ease infinite;
+  }
+
+  @keyframes scrollDown {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTIONS */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 40px;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold-light); }
+
+  /* ROUTE OVERVIEW STRIP */
+  .route-strip {
+    background: linear-gradient(135deg, #1c1208 0%, #221508 50%, #1c1208 100%);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 24px;
+    overflow-x: auto;
+    position: relative;
+  }
+
+  .route-strip::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(232,154,14,0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+
+  .route-strip-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    min-width: 600px;
+  }
+
+  .rs-stop {
+    flex: 1;
+    position: relative;
+  }
+
+  .rs-stop-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .rs-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    background: var(--bg2);
+  }
+
+  .rs-name {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+
+  .rs-days {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .rs-km {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: center;
+    flex: 0 0 80px;
+    padding-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .rs-km-line {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold) 0%, rgba(212,164,58,0.3) 100%);
+    margin: 4px 0;
+  }
+
+  /* ITINERARY */
+  .day-grid {
+    display: grid;
+    gap: 2px;
+  }
+
+  .day-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .day-card:hover {
+    transform: translateX(4px);
+    border-color: rgba(212,164,58,0.4);
+  }
+
+  .day-header {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 24px;
+    cursor: pointer;
+  }
+
+  .day-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: rgba(212,164,58,0.25);
+    line-height: 1;
+  }
+
+  .day-info h3 {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text);
+  }
+
+  .day-info .day-meta {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 3px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .day-tag {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .tag-mountains { background: rgba(58,125,85,0.2); color: #6dbe8c; border: 1px solid rgba(58,125,85,0.4); }
+  .tag-beach { background: rgba(26,140,135,0.2); color: #4dd6d0; border: 1px solid rgba(26,140,135,0.4); }
+  .tag-travel { background: rgba(196,92,46,0.2); color: #e8845a; border: 1px solid rgba(196,92,46,0.4); }
+  .tag-base { background: rgba(212,164,58,0.15); color: var(--gold); border: 1px solid rgba(212,164,58,0.35); }
+
+  .day-body {
+    padding: 0 24px 20px 104px;
+    display: none;
+  }
+
+  .day-body.open { display: block; }
+
+  .day-activities {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .activity-item {
+    background: var(--bg3);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 4px;
+    padding: 12px 14px;
+  }
+
+  .activity-icon {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  .activity-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .activity-note {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 3px;
+    line-height: 1.4;
+  }
+
+  .tip-box {
+    background: rgba(212,164,58,0.07);
+    border-left: 3px solid var(--gold);
+    padding: 10px 14px;
+    border-radius: 0 4px 4px 0;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 10px;
+  }
+
+  .tip-box strong { color: var(--gold); }
+
+  /* STAYS TABLE */
+  .stays-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+
+  .stay-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stay-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+  }
+
+  .stay-card.mountains::before { background: var(--green); }
+  .stay-card.beach::before { background: var(--teal); }
+  .stay-card.mountains2::before { background: linear-gradient(to bottom, var(--green), var(--teal)); }
+
+  .stay-location {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .stay-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .stay-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .stay-price span {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .stay-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  .stars {
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  .stay-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 10px;
+    line-height: 1.5;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* FOOD SECTION */
+  .food-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .food-table th {
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 0 16px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .food-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 13px;
+    vertical-align: top;
+  }
+
+  .food-table tr:hover td {
+    background: rgba(255,255,255,0.02);
+  }
+
+  .food-name {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .food-loc {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .food-price {
+    font-family: 'DM Mono', monospace;
+    color: var(--gold);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .food-type {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    background: rgba(255,255,255,0.06);
+    color: var(--text-muted);
+  }
+
+  /* BUDGET */
+  .budget-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 600px) {
+    .budget-grid { grid-template-columns: 1fr; }
+  }
+
+  .budget-item {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+  }
+
+  .budget-cat {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .budget-range {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .budget-range .rupee { color: var(--gold); }
+
+  .budget-bar-track {
+    height: 4px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .budget-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transition: width 1s ease;
+  }
+
+  .budget-note {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  .budget-total {
+    background: var(--bg2);
+    border: 1px solid rgba(212,164,58,0.4);
+    border-radius: 4px;
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .budget-total-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .budget-total-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .budget-total-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    max-width: 300px;
+    line-height: 1.6;
+  }
+
+  /* SCENIC SPOTS */
+  .scenic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+  }
+
+  .scenic-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+    position: relative;
+  }
+
+  .scenic-rank {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: rgba(212,164,58,0.12);
+    position: absolute;
+    top: 10px; right: 16px;
+    line-height: 1;
+  }
+
+  .scenic-tag {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .scenic-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .scenic-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .scenic-when {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 10px;
+    font-size: 10px;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* TIPS */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+
+  .tip-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+  }
+
+  .tip-icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+
+  .tip-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .tip-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 60px 24px;
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    border-top: 1px solid var(--border);
+  }
+
+  footer strong {
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  /* TOGGLE ICON */
+  .toggle-icon {
+    font-size: 18px;
+    color: var(--text-muted);
+    transition: transform 0.2s;
+  }
+
+  .day-card.open .toggle-icon {
+    transform: rotate(45deg);
+  }
+
+  /* SCENIC COLORS */
+  .c-gold { color: var(--gold); }
+  .c-teal { color: var(--teal-light); }
+  .c-green { color: var(--green-light); }
+  .c-rust { color: #e8845a; }
+
+  /* HEADER SCENE SVG */
+  .header-scene {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 520px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  header .route-badge,
+  header h1,
+  header .header-sub,
+  header .route-flow,
+  header .scroll-hint {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* DECORATIVE SECTION BAND */
+  .spice-band {
+    height: 4px;
+    background: linear-gradient(90deg,
+      var(--spice) 0%, var(--rust) 15%, var(--gold) 30%,
+      var(--green) 45%, var(--teal) 60%,
+      var(--gold) 75%, var(--rust) 90%, var(--spice) 100%);
+    opacity: 0.6;
+  }
+
+  /* KOLAM DIVIDER */
+  .divider {
+    position: relative;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .divider::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  .divider::after {
+    content: '✦ ◈ ✦';
+    font-size: 10px;
+    color: rgba(232,154,14,0.35);
+    letter-spacing: 8px;
+    background: var(--bg);
+    padding: 0 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* BANANA LEAF ACCENT on section */
+  section {
+    position: relative;
+  }
+
+  /* Warm section bg strip for alternating feel */
+  .warm-section {
+    background: linear-gradient(135deg, rgba(196,58,26,0.04) 0%, transparent 50%);
+  }
+
+  /* SCENE BANNERS */
+  .scene-banner {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+    opacity: 0.85;
+  }
+
+  .scene-banner svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* FLOATING BOTANICAL ANIMATIONS */
+  @keyframes floatLeaf {
+    0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.12; }
+    33% { transform: translateY(-12px) rotate(3deg); opacity: 0.18; }
+    66% { transform: translateY(-6px) rotate(-2deg); opacity: 0.14; }
+  }
+
+  @keyframes floatLeaf2 {
+    0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.1; }
+    40% { transform: translateY(-16px) rotate(-4deg); opacity: 0.16; }
+    70% { transform: translateY(-8px) rotate(2deg); opacity: 0.12; }
+  }
+
+  .float-botanical {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatLeaf 8s ease-in-out infinite;
+  }
+
+  .float-botanical:nth-child(2) { animation: floatLeaf2 11s ease-in-out infinite; }
+  .float-botanical:nth-child(3) { animation: floatLeaf 14s ease-in-out infinite 2s; }
+
+  /* ENHANCED CARD STYLES */
+  .day-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .day-card:hover {
+    transform: translateX(4px);
+    border-color: rgba(232,154,14,0.45);
+    box-shadow: -3px 0 0 0 rgba(232,154,14,0.35);
+  }
+
+  .tip-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+    border-top: 3px solid transparent;
+    transition: border-top-color 0.25s, transform 0.2s;
+  }
+
+  .tip-card:hover {
+    border-top-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .tip-card:nth-child(2n) { border-top-color: rgba(196,58,26,0.5); }
+  .tip-card:nth-child(3n) { border-top-color: rgba(14,125,135,0.5); }
+  .tip-card:nth-child(4n) { border-top-color: rgba(45,122,58,0.5); }
+
+  .scenic-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+    position: relative;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    overflow: hidden;
+  }
+
+  .scenic-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--rust), var(--gold), var(--green-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .scenic-card:hover {
+    border-color: rgba(232,154,14,0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+
+  .scenic-card:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* SECTION LABEL with lotus mark */
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::before {
+    content: '✦';
+    font-size: 8px;
+    color: var(--rust);
+    opacity: 0.7;
+  }
+
+  /* STAY CARDS warmer accent */
+  .stay-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .stay-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+
+  /* KOLAM WATERMARK on scenic section */
+  .kolam-watermark {
+    position: absolute;
+    right: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 320px;
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- Fixed floating botanicals -->
+<svg class="float-botanical" style="left:2vw;top:35vh;width:90px" viewBox="0 0 90 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Curry leaf sprig -->
+  <path d="M45,200 C43,160 40,120 45,80 C47,60 44,30 45,0" stroke="#2d7a3a" stroke-width="2" fill="none"/>
+  <ellipse cx="30" cy="170" rx="10" ry="18" fill="#2d7a3a" transform="rotate(-25 30 170)"/>
+  <ellipse cx="60" cy="155" rx="10" ry="18" fill="#2d7a3a" transform="rotate(25 60 155)"/>
+  <ellipse cx="28" cy="135" rx="9" ry="16" fill="#2d7a3a" transform="rotate(-30 28 135)"/>
+  <ellipse cx="62" cy="120" rx="9" ry="16" fill="#2d7a3a" transform="rotate(30 62 120)"/>
+  <ellipse cx="30" cy="100" rx="8" ry="14" fill="#2d7a3a" transform="rotate(-25 30 100)"/>
+  <ellipse cx="60" cy="88" rx="8" ry="14" fill="#2d7a3a" transform="rotate(25 60 88)"/>
+  <ellipse cx="45" cy="68" rx="7" ry="13" fill="#2d7a3a"/>
+</svg>
+
+<svg class="float-botanical" style="right:3vw;top:55vh;width:70px" viewBox="0 0 70 160" xmlns="http://www.w3.org/2000/svg">
+  <!-- Jasmine sprig -->
+  <path d="M35,160 C33,120 36,90 35,50" stroke="#5a4020" stroke-width="1.5" fill="none"/>
+  <!-- Jasmine flowers (small 5-petal) -->
+  <g transform="translate(20,130)">
+    <circle cx="0" cy="-7" r="3" fill="#d4b896"/>
+    <circle cx="6" cy="-4" r="3" fill="#d4b896"/>
+    <circle cx="4" cy="3" r="3" fill="#d4b896"/>
+    <circle cx="-4" cy="3" r="3" fill="#d4b896"/>
+    <circle cx="-6" cy="-4" r="3" fill="#d4b896"/>
+    <circle cx="0" cy="0" r="2.5" fill="#f0e8d5"/>
+  </g>
+  <g transform="translate(50,110)">
+    <circle cx="0" cy="-6" r="2.5" fill="#d4b896"/>
+    <circle cx="5" cy="-3" r="2.5" fill="#d4b896"/>
+    <circle cx="3" cy="3" r="2.5" fill="#d4b896"/>
+    <circle cx="-3" cy="3" r="2.5" fill="#d4b896"/>
+    <circle cx="-5" cy="-3" r="2.5" fill="#d4b896"/>
+    <circle cx="0" cy="0" r="2" fill="#f0e8d5"/>
+  </g>
+  <g transform="translate(25,80)">
+    <circle cx="0" cy="-5" r="2" fill="#d4b896"/>
+    <circle cx="4" cy="-2" r="2" fill="#d4b896"/>
+    <circle cx="3" cy="2.5" r="2" fill="#d4b896"/>
+    <circle cx="-3" cy="2.5" r="2" fill="#d4b896"/>
+    <circle cx="-4" cy="-2" r="2" fill="#d4b896"/>
+  </g>
+</svg>
+
+<svg class="float-botanical" style="left:1.5vw;top:72vh;width:60px" viewBox="0 0 60 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Pepper vine leaves -->
+  <path d="M30,120 C28,90 32,60 30,20" stroke="#2d5a1a" stroke-width="1.5" fill="none"/>
+  <path d="M30,100 C15,85 8,70 18,58" stroke="#2d5a1a" stroke-width="1" fill="rgba(45,122,58,0.7)"/>
+  <path d="M18,58 Q30,100 30,100" fill="rgba(45,90,26,0.5)"/>
+  <path d="M30,78 C45,63 52,48 42,36" stroke="#2d5a1a" stroke-width="1" fill="rgba(45,122,58,0.7)"/>
+  <path d="M42,36 Q30,78 30,78" fill="rgba(45,90,26,0.5)"/>
+  <path d="M30,56 C16,42 10,28 20,18" stroke="#2d5a1a" stroke-width="1" fill="rgba(45,122,58,0.6)"/>
+  <!-- Peppercorn clusters -->
+  <circle cx="16" cy="100" r="2.5" fill="#1a0c05"/>
+  <circle cx="20" cy="96" r="2" fill="#1a0c05"/>
+  <circle cx="13" cy="96" r="2" fill="#1a0c05"/>
+</svg>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- HERO -->
+<header>
+  <div class="header-bg"></div>
+  <div class="header-grid"></div>
+
+  <!-- Gopuram & landscape SVG scene -->
+  <svg class="header-scene" viewBox="0 0 1400 520" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+    <!-- Distant mountains / Western Ghats silhouette -->
+    <path d="M0,380 Q100,280 200,310 Q300,250 400,290 Q500,230 600,270 Q700,210 800,255 Q900,230 1000,265 Q1100,240 1200,270 Q1300,255 1400,280 L1400,520 L0,520 Z" fill="rgba(30,55,25,0.55)"/>
+    <path d="M0,420 Q150,340 280,360 Q420,310 550,345 Q680,305 800,330 Q920,300 1060,325 Q1180,305 1300,330 Q1360,320 1400,330 L1400,520 L0,520 Z" fill="rgba(25,45,20,0.65)"/>
+
+    <!-- Tea plantation rows (Munnar) -->
+    <g opacity="0.35" fill="none" stroke="rgba(66,170,86,0.5)" stroke-width="1">
+      <path d="M600,400 Q640,390 680,400 Q720,390 760,400 Q800,390 840,400"/>
+      <path d="M580,415 Q625,405 670,415 Q715,405 760,415 Q805,405 850,415"/>
+      <path d="M560,430 Q610,420 660,430 Q710,420 760,430 Q810,420 860,430"/>
+    </g>
+
+    <!-- LEFT coconut palm 1 -->
+    <g transform="translate(80, 200)">
+      <path d="M0,320 C2,200 -5,100 8,0" stroke="#3d2a14" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M8,0 C-60,-20 -90,-55 -50,-80 C-20,-95 0,-40 8,0" fill="rgba(45,122,58,0.75)"/>
+      <path d="M8,0 C60,-25 95,-55 60,-85 C35,-100 10,-42 8,0" fill="rgba(45,122,58,0.7)"/>
+      <path d="M8,0 C-30,-65 -15,-110 20,-95 C48,-82 20,-35 8,0" fill="rgba(55,140,68,0.75)"/>
+      <path d="M8,0 C35,-70 55,-105 30,-92 C10,-80 8,-38 8,0" fill="rgba(55,140,68,0.7)"/>
+      <ellipse cx="20" cy="-10" rx="6" ry="8" fill="rgba(196,170,60,0.6)"/>
+    </g>
+
+    <!-- LEFT coconut palm 2 (shorter, leaning) -->
+    <g transform="translate(160, 250)">
+      <path d="M0,260 C4,160 -3,80 15,0" stroke="#3d2a14" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M15,0 C-45,-18 -70,-45 -38,-65 C-14,-78 5,-30 15,0" fill="rgba(45,122,58,0.65)"/>
+      <path d="M15,0 C50,-20 80,-48 52,-70 C30,-84 12,-34 15,0" fill="rgba(45,122,58,0.6)"/>
+      <path d="M15,0 C-20,-55 -5,-92 22,-80 C42,-68 18,-28 15,0" fill="rgba(55,140,68,0.65)"/>
+    </g>
+
+    <!-- RIGHT coconut palms -->
+    <g transform="translate(1280, 210)">
+      <path d="M0,300 C-2,190 5,95 -6,0" stroke="#3d2a14" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M-6,0 C55,-22 85,-58 48,-82 C22,-96 -4,-42 -6,0" fill="rgba(45,122,58,0.75)"/>
+      <path d="M-6,0 C-65,-28 -98,-60 -62,-88 C-36,-104 -8,-44 -6,0" fill="rgba(45,122,58,0.7)"/>
+      <path d="M-6,0 C25,-65 12,-108 -18,-95 C-44,-82 -18,-38 -6,0" fill="rgba(55,140,68,0.75)"/>
+    </g>
+    <g transform="translate(1360, 260)">
+      <path d="M0,240 C-1,150 2,75 -4,0" stroke="#3d2a14" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M-4,0 C42,-16 65,-45 36,-65 C16,-78 -2,-32 -4,0" fill="rgba(45,122,58,0.65)"/>
+      <path d="M-4,0 C-52,-22 -78,-50 -48,-72 C-28,-86 -6,-36 -4,0" fill="rgba(45,122,58,0.6)"/>
+    </g>
+
+    <!-- CENTRE: Gopuram silhouette -->
+    <g transform="translate(660,60)" opacity="0.82">
+      <!-- Base platform -->
+      <rect x="-55" y="340" width="110" height="22" rx="2" fill="#3d1a08"/>
+      <!-- Tower body -->
+      <rect x="-44" y="270" width="88" height="72" fill="#4a2010"/>
+      <rect x="-38" y="220" width="76" height="52" fill="#521e0c"/>
+      <rect x="-32" y="178" width="64" height="44" fill="#5c2010"/>
+      <rect x="-27" y="142" width="54" height="38" fill="#662212"/>
+      <rect x="-22" y="112" width="44" height="32" fill="#702414"/>
+      <rect x="-18" y="86" width="36" height="28" fill="#7a2616"/>
+      <rect x="-14" y="64" width="28" height="24" fill="#832818"/>
+      <rect x="-10" y="46" width="20" height="20" fill="#8c2a1a"/>
+      <rect x="-7" y="32" width="14" height="16" fill="#952c1c"/>
+      <rect x="-4" y="20" width="8" height="14" fill="#9e2e1e"/>
+      <!-- Finial -->
+      <ellipse cx="0" cy="16" rx="6" ry="9" fill="#c8901a"/>
+      <rect x="-2" y="4" width="4" height="14" fill="#c8901a"/>
+      <ellipse cx="0" cy="4" rx="4" ry="5" fill="#e8b430"/>
+      <!-- Decorative niches on each tier -->
+      <rect x="-28" y="230" width="8" height="14" rx="1" fill="rgba(232,154,14,0.25)"/>
+      <rect x="-10" y="230" width="8" height="14" rx="1" fill="rgba(232,154,14,0.25)"/>
+      <rect x="12" y="230" width="8" height="14" rx="1" fill="rgba(232,154,14,0.25)"/>
+      <rect x="-22" y="188" width="7" height="12" rx="1" fill="rgba(232,154,14,0.2)"/>
+      <rect x="-5" y="188" width="7" height="12" rx="1" fill="rgba(232,154,14,0.2)"/>
+      <rect x="9" y="188" width="7" height="12" rx="1" fill="rgba(232,154,14,0.2)"/>
+      <!-- Tiny figures of deities (abstract) -->
+      <circle cx="-28" cy="228" r="3" fill="rgba(232,154,14,0.4)"/>
+      <circle cx="0" cy="228" r="3" fill="rgba(232,154,14,0.4)"/>
+      <circle cx="28" cy="228" r="3" fill="rgba(232,154,14,0.4)"/>
+    </g>
+
+    <!-- Second smaller gopuram left -->
+    <g transform="translate(460,130)" opacity="0.55">
+      <rect x="-30" y="220" width="60" height="14" rx="2" fill="#3d1a08"/>
+      <rect x="-24" y="170" width="48" height="52" fill="#4a2010"/>
+      <rect x="-19" y="132" width="38" height="40" fill="#521e0c"/>
+      <rect x="-15" y="100" width="30" height="34" fill="#5c2010"/>
+      <rect x="-11" y="74" width="22" height="28" fill="#662212"/>
+      <rect x="-8" y="54" width="16" height="22" fill="#702414"/>
+      <rect x="-5" y="38" width="10" height="18" fill="#7a2616"/>
+      <rect x="-3" y="26" width="6" height="14" fill="#832818"/>
+      <ellipse cx="0" cy="22" rx="4" ry="6" fill="#c8901a"/>
+      <ellipse cx="0" cy="16" rx="3" ry="4" fill="#e8b430"/>
+    </g>
+
+    <!-- Second smaller gopuram right -->
+    <g transform="translate(940,145)" opacity="0.5">
+      <rect x="-28" y="200" width="56" height="14" rx="2" fill="#3d1a08"/>
+      <rect x="-22" y="155" width="44" height="47" fill="#4a2010"/>
+      <rect x="-17" y="120" width="34" height="37" fill="#521e0c"/>
+      <rect x="-13" y="90" width="26" height="32" fill="#5c2010"/>
+      <rect x="-9" y="66" width="18" height="26" fill="#662212"/>
+      <rect x="-6" y="48" width="12" height="20" fill="#702414"/>
+      <rect x="-4" y="34" width="8" height="16" fill="#7a2616"/>
+      <ellipse cx="0" cy="30" rx="4" ry="6" fill="#c8901a"/>
+      <ellipse cx="0" cy="24" rx="3" ry="4" fill="#e8b430"/>
+    </g>
+
+    <!-- Kolam border at bottom of scene -->
+    <g transform="translate(0, 490)" opacity="0.22">
+      <path d="M0,0 L1400,0" stroke="rgba(232,154,14,0.6)" stroke-width="1"/>
+      <!-- Kolam dot-row motif repeating -->
+      <g fill="rgba(232,154,14,0.8)">
+        <circle cx="100" cy="-8" r="2"/>
+        <circle cx="120" cy="-15" r="1.5"/>
+        <circle cx="140" cy="-8" r="2"/>
+        <circle cx="160" cy="-15" r="1.5"/>
+        <circle cx="180" cy="-8" r="2"/>
+        <circle cx="300" cy="-8" r="2"/>
+        <circle cx="320" cy="-15" r="1.5"/>
+        <circle cx="340" cy="-8" r="2"/>
+        <circle cx="360" cy="-15" r="1.5"/>
+        <circle cx="380" cy="-8" r="2"/>
+        <circle cx="500" cy="-8" r="2"/>
+        <circle cx="520" cy="-15" r="1.5"/>
+        <circle cx="540" cy="-8" r="2"/>
+        <circle cx="700" cy="-8" r="2"/>
+        <circle cx="720" cy="-15" r="1.5"/>
+        <circle cx="740" cy="-8" r="2"/>
+        <circle cx="760" cy="-15" r="1.5"/>
+        <circle cx="780" cy="-8" r="2"/>
+        <circle cx="900" cy="-8" r="2"/>
+        <circle cx="920" cy="-15" r="1.5"/>
+        <circle cx="940" cy="-8" r="2"/>
+        <circle cx="1100" cy="-8" r="2"/>
+        <circle cx="1120" cy="-15" r="1.5"/>
+        <circle cx="1140" cy="-8" r="2"/>
+        <circle cx="1160" cy="-15" r="1.5"/>
+        <circle cx="1200" cy="-8" r="2"/>
+        <circle cx="1280" cy="-8" r="2"/>
+        <circle cx="1300" cy="-15" r="1.5"/>
+        <circle cx="1320" cy="-8" r="2"/>
+      </g>
+    </g>
+
+    <!-- Floating spice/botanical elements -->
+    <!-- Banana leaf left -->
+    <g transform="translate(30, 340) rotate(-25)" opacity="0.4">
+      <ellipse cx="0" cy="0" rx="12" ry="55" fill="rgba(45,122,58,0.6)" rx="12"/>
+      <path d="M0,-55 L0,55" stroke="rgba(45,122,58,0.9)" stroke-width="1.5"/>
+    </g>
+    <!-- Banana leaf right -->
+    <g transform="translate(1370, 350) rotate(20)" opacity="0.4">
+      <ellipse cx="0" cy="0" rx="12" ry="50" fill="rgba(45,122,58,0.6)"/>
+      <path d="M0,-50 L0,50" stroke="rgba(45,122,58,0.9)" stroke-width="1.5"/>
+    </g>
+
+    <!-- Stars / fireflies -->
+    <g fill="rgba(245,185,58,0.6)">
+      <circle cx="200" cy="80" r="1.2"/>
+      <circle cx="350" cy="50" r="0.9"/>
+      <circle cx="500" cy="90" r="1.1"/>
+      <circle cx="150" cy="140" r="0.8"/>
+      <circle cx="1050" cy="70" r="1.2"/>
+      <circle cx="1200" cy="100" r="0.9"/>
+      <circle cx="1300" cy="55" r="1.1"/>
+      <circle cx="1100" cy="130" r="0.8"/>
+    </g>
+  </svg>
+
+  <div class="route-badge">
+    <div class="route-dot"></div>
+    10-Day South India Loop · ~₹14,000 per person
+  </div>
+
+  <h1>The <em>Loop</em><br>That Cooks</h1>
+  <p class="header-sub">Palakkad &nbsp;·&nbsp; Munnar &nbsp;·&nbsp; Varkala &nbsp;·&nbsp; Ooty &nbsp;·&nbsp; Palakkad</p>
+
+  <div class="route-flow">
+    <div class="route-node">
+      <div class="route-node-dot" style="border-color: var(--gold); background: var(--gold);"></div>
+      <div class="route-node-name">Palakkad</div>
+      <div class="route-node-days">Day 1–2</div>
+    </div>
+    <div class="route-arrow">→</div>
+    <div class="route-node">
+      <div class="route-node-dot" style="border-color: var(--green-light);"></div>
+      <div class="route-node-name">Munnar</div>
+      <div class="route-node-days">Day 3–4 · 158km</div>
+    </div>
+    <div class="route-arrow">→</div>
+    <div class="route-node">
+      <div class="route-node-dot" style="border-color: var(--teal-light);"></div>
+      <div class="route-node-name">Varkala</div>
+      <div class="route-node-days">Day 5–6 · 245km</div>
+    </div>
+    <div class="route-arrow">→</div>
+    <div class="route-node">
+      <div class="route-node-dot" style="border-color: #e8845a;"></div>
+      <div class="route-node-name">Ooty</div>
+      <div class="route-node-days">Day 8–9 · 400km</div>
+    </div>
+    <div class="route-arrow">→</div>
+    <div class="route-node">
+      <div class="route-node-dot" style="border-color: var(--gold); background: var(--gold);"></div>
+      <div class="route-node-name">Home</div>
+      <div class="route-node-days">Day 10 · 135km</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</header>
+
+<div class="spice-band"></div>
+
+<!-- ROUTE STRIP -->
+<div class="route-strip">
+  <div class="route-strip-inner">
+    <div class="rs-stop">
+      <div class="rs-stop-content">
+        <div class="rs-num">1</div>
+        <div class="rs-name">Palakkad</div>
+        <div class="rs-days">Days 1–2 · Base</div>
+      </div>
+    </div>
+    <div class="rs-km">
+      <div class="rs-km-line"></div>
+      <span>158 km</span>
+      <span>3–5 hrs</span>
+    </div>
+    <div class="rs-stop">
+      <div class="rs-stop-content">
+        <div class="rs-num" style="border-color: var(--green-light); color: var(--green-light);">2</div>
+        <div class="rs-name">Munnar</div>
+        <div class="rs-days">Days 3–4 · Mountains</div>
+      </div>
+    </div>
+    <div class="rs-km">
+      <div class="rs-km-line"></div>
+      <span>245 km</span>
+      <span>5–6 hrs</span>
+    </div>
+    <div class="rs-stop">
+      <div class="rs-stop-content">
+        <div class="rs-num" style="border-color: var(--teal-light); color: var(--teal-light);">3</div>
+        <div class="rs-name">Varkala</div>
+        <div class="rs-days">Days 5–6 · Beach</div>
+      </div>
+    </div>
+    <div class="rs-km">
+      <div class="rs-km-line"></div>
+      <span>400+ km</span>
+      <span>Day 7 break</span>
+    </div>
+    <div class="rs-stop">
+      <div class="rs-stop-content">
+        <div class="rs-num" style="border-color: #e8845a; color: #e8845a;">4</div>
+        <div class="rs-name">Ooty</div>
+        <div class="rs-days">Days 8–9 · Hills</div>
+      </div>
+    </div>
+    <div class="rs-km">
+      <div class="rs-km-line"></div>
+      <span>135 km</span>
+      <span>4–5 hrs</span>
+    </div>
+    <div class="rs-stop">
+      <div class="rs-stop-content">
+        <div class="rs-num" style="background: rgba(212,164,58,0.2);">⌂</div>
+        <div class="rs-name">Palakkad</div>
+        <div class="rs-days">Day 10 · Return</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ITINERARY -->
+<section>
+  <!-- Decorative banana leaf -->
+  <svg style="position:absolute;right:-30px;top:40px;width:180px;opacity:0.07;pointer-events:none;z-index:0" viewBox="0 0 180 320" xmlns="http://www.w3.org/2000/svg">
+    <path d="M90,10 C60,40 20,80 30,150 C40,220 70,280 90,310 C110,280 140,220 150,150 C160,80 120,40 90,10Z" fill="#42aa56"/>
+    <path d="M90,10 L90,310" stroke="#2d7a3a" stroke-width="4"/>
+    <path d="M90,60 L55,120" stroke="#2d7a3a" stroke-width="1.5" opacity="0.7"/>
+    <path d="M90,80 L130,140" stroke="#2d7a3a" stroke-width="1.5" opacity="0.7"/>
+    <path d="M90,110 L48,170" stroke="#2d7a3a" stroke-width="1.5" opacity="0.7"/>
+    <path d="M90,130 L135,185" stroke="#2d7a3a" stroke-width="1.5" opacity="0.7"/>
+    <path d="M90,160 L50,215" stroke="#2d7a3a" stroke-width="1.5" opacity="0.7"/>
+    <path d="M90,180 L133,230" stroke="#2d7a3a" stroke-width="1.5" opacity="0.7"/>
+  </svg>
+  <div class="section-label">Day-by-Day</div>
+  <div class="section-title">The Full <em>Itinerary</em></div>
+
+  <div class="day-grid" id="dayGrid">
+
+    <!-- Day 1-2 -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-header">
+        <div class="day-num">01</div>
+        <div class="day-info">
+          <h3>Palakkad — Settle + Explore</h3>
+          <div class="day-meta">Free base · Arrive · Local circuits</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="day-tag tag-base">Base</span>
+          <span class="toggle-icon">+</span>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="day-activities">
+          <div class="activity-item">
+            <div class="activity-icon">🏰</div>
+            <div class="activity-name">Palakkad Fort</div>
+            <div class="activity-note">1766. Built by Hyder Ali. Moat full of turtles. Entry ₹25. 8AM–5:30PM. Go on a weekday morning.</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">💧</div>
+            <div class="activity-name">Malampuzha Dam</div>
+            <div class="activity-note">Largest reservoir in Kerala. Rock Garden by Nek Chand (same guy as Chandigarh). Cable car worth it. ₹60 entry area.</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">🍛</div>
+            <div class="activity-name">Local mess run</div>
+            <div class="activity-note">Palakkad has insane authentic sadya-style meals. ₹80–₹120. Find the ones near the bus stand.</div>
+          </div>
+        </div>
+        <div class="tip-box"><strong>💸 Cost today:</strong> Almost nothing. Free base, ₹200–₹300 food max. Use day 1–2 to rest and plan.</div>
+      </div>
+    </div>
+
+    <!-- Day 2 Munnar drive -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-header">
+        <div class="day-num">02</div>
+        <div class="day-info">
+          <h3>Palakkad → Munnar</h3>
+          <div class="day-meta">158 km · ~3–5 hrs · Depart by 9 AM</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="day-tag tag-travel">Drive</span>
+          <span class="toggle-icon">+</span>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="day-activities">
+          <div class="activity-item">
+            <div class="activity-icon">🏔️</div>
+            <div class="activity-name">Nattakom – Adimali Stretch</div>
+            <div class="activity-note">The drive through Neriamangalam and the Adimali pass is scenic gold. Pull over at random viewpoints, don't rush this.</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">🏨</div>
+            <div class="activity-name">Check in: Zostel Munnar</div>
+            <div class="activity-note">2nd Mile, Pallivasal. Dorms ₹600–₹800. 4.2★. Staff arranges vehicles. Book ahead — fills up fast on weekends.</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">🌅</div>
+            <div class="activity-name">Mattupetty Dam (evening)</div>
+            <div class="activity-note">~16km from Munnar. 4PM is magic hour here. Sit by the water with a ₹20 chai. Don't need to pay for boating.</div>
+          </div>
+        </div>
+        <div class="tip-box"><strong>⛽ Fuel tip:</strong> Fill up in Palakkad before leaving. Petrol is slightly cheaper in Kerala vs Tamil Nadu border areas. Split fuel cost equally.</div>
+      </div>
+    </div>
+
+    <!-- Day 3 Munnar full day -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-header">
+        <div class="day-num">03</div>
+        <div class="day-info">
+          <h3>Munnar — Full Mountain Day</h3>
+          <div class="day-meta">Tea estates · Top Station · Echo Point · Roadside magic</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="day-tag tag-mountains">Mountains</span>
+          <span class="toggle-icon">+</span>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="day-activities">
+          <div class="activity-item">
+            <div class="activity-icon">🌄</div>
+            <div class="activity-name">Top Station Viewpoint</div>
+            <div class="activity-note">Leave by 5:30 AM. 34km from Munnar. Entry ₹20, carry cash (no network). The Western Ghats spread below you. 1,700m above sea level.</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">🍵</div>
+            <div class="activity-name">Tea Plantation Walk</div>
+            <div class="activity-note">Kolukkumalai is the highest tea estate in the world. Free to walk through. The road itself is the experience — don't pay for a jeep tour.</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">🔊</div>
+            <div class="activity-name">Echo Point</div>
+            <div class="activity-note">On the way back from Top Station. Free, fun, 10 min stop. Shout your name off a cliff. Entry ₹10.</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">🌿</div>
+            <div class="activity-name">Kundala Lake + Dam</div>
+            <div class="activity-note">Near Mattupetty. Small, quiet, beautiful. No entry fee for just viewing. Better than crowded spots.</div>
+          </div>
+        </div>
+        <div class="tip-box"><strong>📷 Scenic note:</strong> The road between Munnar and Top Station is arguably the best drive on this entire trip. Slow down. Every 500m has a different shade of green. No paid viewpoint beats just pulling over randomly.</div>
+      </div>
+    </div>
+
+    <!-- Day 4 drive to Varkala -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-header">
+        <div class="day-num">04</div>
+        <div class="day-info">
+          <h3>Munnar → Varkala</h3>
+          <div class="day-meta">245 km · ~5–6 hrs · Leave by 8 AM</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="day-tag tag-travel">Drive</span>
+          <span class="toggle-icon">+</span>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="day-activities">
+          <div class="activity-item">
+            <div class="activity-icon">🛣️</div>
+            <div class="activity-name">Munnar → Kottayam (NH183)</div>
+            <div class="activity-note">The descent from Munnar through Nedumkandam is scenic. The drive opens up into rubber plantations and paddy fields after Kottayam.</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">🍽️</div>
+            <div class="activity-name">Lunch break: Kottayam town</div>
+            <div class="activity-note">Any hotel serving Kerala meals — ₹130–₹160. Classic red rice + curry + fish fry. You're in fish country now.</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">🏨</div>
+            <div class="activity-name">Check in: Hope Hostels Varkala</div>
+            <div class="activity-note">Right on the cliff. Helipad Road. Dorms ₹600–₹800. 4.3★. Everything walkable from here.</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">🌊</div>
+            <div class="activity-name">First cliff walk (evening)</div>
+            <div class="activity-note">Drop your bags and walk the cliff. The Arabian Sea at sunset from here is the kind of thing that makes you forget what day it is.</div>
+          </div>
+        </div>
+        <div class="tip-box"><strong>🛑 Don't:</strong> Don't arrive in Varkala after 7PM if possible. The cliff walk and sunset are the day's highlight — you want daylight for this one.</div>
+      </div>
+    </div>
+
+    <!-- Day 5-6 Varkala -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-header">
+        <div class="day-num">05</div>
+        <div class="day-info">
+          <h3>Varkala — Full Beach Days</h3>
+          <div class="day-meta">Cliff · Swim · Sunset ritual · Seafood stalls · Nothing to do</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="day-tag tag-beach">Beach</span>
+          <span class="toggle-icon">+</span>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="day-activities">
+          <div class="activity-item">
+            <div class="activity-icon">🌊</div>
+            <div class="activity-name">Varkala Beach + Cliff</div>
+            <div class="activity-note">The beach below the cliff is clean and genuinely uncrowded vs Kovalam. Black Sand Beach is 10 min walk north — even quieter.</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">🌅</div>
+            <div class="activity-name">Sunset from the Cliff</div>
+            <div class="activity-note">This is the #1 free activity in Varkala. Just stand on the red laterite cliff as the sun drops into the Arabian Sea. The same view costs ₹400 from a café chair.</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">🐟</div>
+            <div class="activity-name">Street Seafood Stalls</div>
+            <div class="activity-note">Near the cliff bottom and the small market lane. Grilled fish ₹80–₹150. Prawn fry ₹120. Don't go near the English-menu cliff restaurants unless you enjoy paying 4x.</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">☕</div>
+            <div class="activity-name">Darjeeling Café (morning only)</div>
+            <div class="activity-note">On North Cliff Road. Go for breakfast or lunch. Avoid evening — they charge a cover fee. Mixed reviews, but morning is chill and affordable.</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">🛕</div>
+            <div class="activity-name">Janardhana Swami Temple</div>
+            <div class="activity-note">2,000-year-old temple right at the cliff's edge. Free. This is Varkala's actual identity, not the beach cafes. Worth 30 minutes.</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">🌊</div>
+            <div class="activity-name">Anchor Point + Kappil Beach</div>
+            <div class="activity-note">If you have energy on day 6, Kappil Beach (15km north) is quieter and has a backwater that connects to the sea. Stunning and empty.</div>
+          </div>
+        </div>
+        <div class="tip-box"><strong>💡 Varkala reality check:</strong> The cliff cafes are beautiful but overpriced for India. A smoothie bowl that costs ₹400 here costs ₹100 inland. The beach itself is free. You can spend 2 full days here spending ₹700 total on food.</div>
+      </div>
+    </div>
+
+    <!-- Day 7 long transfer -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-header">
+        <div class="day-num">07</div>
+        <div class="day-info">
+          <h3>Varkala → Ooty via Coimbatore</h3>
+          <div class="day-meta">~400 km · Long haul · Break at Coimbatore</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="day-tag tag-travel">Long Drive</span>
+          <span class="toggle-icon">+</span>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="day-activities">
+          <div class="activity-item">
+            <div class="activity-icon">🌅</div>
+            <div class="activity-name">Leave Varkala by 6 AM</div>
+            <div class="activity-note">This is a 400+ km day. You cannot make it comfortably in one shot without leaving early. Straight NH66 to Coimbatore.</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">🏙️</div>
+            <div class="activity-name">Coimbatore break (2–3 hrs)</div>
+            <div class="activity-note">Lunch at a Tamil mess — ₹100–₹140 full meals. Fuel up. If exhausted, sleep at a lodge here (₹600) and drive to Ooty next morning on Mettupalayam road.</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">⛰️</div>
+            <div class="activity-name">Mettupalayam → Ooty (Ghat road)</div>
+            <div class="activity-note">The 36km ghat section is 36 hairpin bends. Absolutely stunning. Take it slow, no rush. Do NOT drive this at night.</div>
+          </div>
+        </div>
+        <div class="tip-box"><strong>⚠️ Important:</strong> The Coimbatore–Ooty ghat road (Mettupalayam route) has 36 hairpin bends. If it's after 5PM, just sleep in Coimbatore and drive fresh in the morning. Night mountain driving isn't worth the risk.</div>
+      </div>
+    </div>
+
+    <!-- Day 8-9 Ooty -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-header">
+        <div class="day-num">08</div>
+        <div class="day-info">
+          <h3>Ooty — Nilgiri Hill Days</h3>
+          <div class="day-meta">Doddabetta · Hill drives · Nilgiri tea · Old town feel</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="day-tag tag-mountains">Hills</span>
+          <span class="toggle-icon">+</span>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="day-activities">
+          <div class="activity-item">
+            <div class="activity-icon">🏔️</div>
+            <div class="activity-name">Doddabetta Peak</div>
+            <div class="activity-note">Highest point in Nilgiris at 2,637m. Go before 10 AM before fog rolls in. The telescope house on top is worth it. 9km from Ooty.</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">🌊</div>
+            <div class="activity-name">Ooty Lake (evening)</div>
+            <div class="activity-note">Entry ₹25. Skip boating (overpriced). Just walk the periphery as the mist comes in. Evening light here is mint.</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">🛤️</div>
+            <div class="activity-name">Random hill drives</div>
+            <div class="activity-note">The Ooty-Kotagiri road, Ooty-Gudalur stretch — these are the real highlights. No entrance fee, no itinerary, just drive and see what appears.</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">🌿</div>
+            <div class="activity-name">Botanical Garden (optional)</div>
+            <div class="activity-note">Entry ₹50. Big, beautiful, bit touristy. Fine if you like plants. Skip if not. Same vibes available for free on random hill drives.</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">🍵</div>
+            <div class="activity-name">Nilgiri Tea tasting</div>
+            <div class="activity-note">Buy direct from factory shops (not tourist shops). 250g of excellent Nilgiri tea costs ₹80–₹120. Better gift than Ooty chocolate.</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">🧁</div>
+            <div class="activity-name">Local Tamil bakeries</div>
+            <div class="activity-note">Old Ooty has tiny bakeries that've been there since the British era. Bread, biscuits, cakes — all ₹20–₹60. Completely underrated.</div>
+          </div>
+        </div>
+        <div class="tip-box"><strong>🌡️ Heads up:</strong> Ooty is cold at night — carry a layer even in summer. Zostel Ooty (4.7★, right off bus stand) has bonfire nights that are genuinely great for meeting other travelers.</div>
+      </div>
+    </div>
+
+    <!-- Day 10 return -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-header">
+        <div class="day-num">10</div>
+        <div class="day-info">
+          <h3>Ooty → Palakkad — Return Home</h3>
+          <div class="day-meta">~135 km · ~4–5 hrs · Easy chill drive</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="day-tag tag-base">Return</span>
+          <span class="toggle-icon">+</span>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="day-activities">
+          <div class="activity-item">
+            <div class="activity-icon">☀️</div>
+            <div class="activity-name">Morning in Ooty</div>
+            <div class="activity-note">Don't rush the last morning. Get breakfast at a local mess. Buy Nilgiri tea. Drive back at a pace that doesn't feel like the trip is ending.</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">🛣️</div>
+            <div class="activity-name">Ooty → Palakkad via Coimbatore</div>
+            <div class="activity-note">Come down the ghats in the morning light. NH181 through Coimbatore is fast. This is the cleanest 4 hrs of driving on the route.</div>
+          </div>
+        </div>
+        <div class="tip-box"><strong>🔁 The loop closes:</strong> You started in Palakkad with the plains, climbed to the clouds in Munnar, touched the sea in Varkala, came back to the hills in Ooty. And now you're home. Full circle. No wasted kilometers.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MUNNAR TEA HILLS PANORAMA -->
+<div class="scene-banner">
+  <svg viewBox="0 0 1400 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <!-- Sky gradient -->
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0f1a0a" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#0f1a0a" stop-opacity="0.3"/>
+      </linearGradient>
+      <linearGradient id="hillGrad1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#2d5e1e"/>
+        <stop offset="100%" stop-color="#1a3a10"/>
+      </linearGradient>
+      <linearGradient id="hillGrad2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1e4a12"/>
+        <stop offset="100%" stop-color="#0f2a08"/>
+      </linearGradient>
+      <linearGradient id="mist" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="rgba(232,220,200,0)" />
+        <stop offset="30%" stop-color="rgba(232,220,200,0.06)" />
+        <stop offset="50%" stop-color="rgba(232,220,200,0.12)" />
+        <stop offset="70%" stop-color="rgba(232,220,200,0.06)" />
+        <stop offset="100%" stop-color="rgba(232,220,200,0)" />
+      </linearGradient>
+    </defs>
+    <!-- Far mountains -->
+    <path d="M0,140 Q80,80 160,100 Q240,60 320,85 Q420,40 500,70 Q580,45 660,68 Q740,38 820,62 Q900,45 980,70 Q1060,42 1140,65 Q1220,48 1300,68 Q1360,55 1400,65 L1400,220 L0,220Z" fill="url(#hillGrad2)" opacity="0.6"/>
+    <!-- Mid hills -->
+    <path d="M0,160 Q100,120 200,138 Q300,105 400,128 Q500,108 600,130 Q700,112 800,134 Q900,115 1000,135 Q1100,118 1200,136 Q1300,122 1400,135 L1400,220 L0,220Z" fill="url(#hillGrad1)" opacity="0.75"/>
+    <!-- Tea plantation rows - foreground hills -->
+    <path d="M0,185 Q200,165 400,178 Q600,160 800,175 Q1000,162 1200,175 Q1300,168 1400,172 L1400,220 L0,220Z" fill="#162a0a" opacity="0.9"/>
+    <!-- Tea rows texture -->
+    <g stroke="#1e4010" stroke-width="1.2" opacity="0.7" fill="none">
+      <path d="M0,192 Q100,188 200,192 Q300,188 400,192 Q500,188 600,192 Q700,188 800,192 Q900,188 1000,192 Q1100,188 1200,192 Q1300,188 1400,192"/>
+      <path d="M0,198 Q120,194 250,198 Q380,194 510,198 Q640,194 770,198 Q900,194 1030,198 Q1160,194 1290,198 Q1350,194 1400,198"/>
+      <path d="M0,205 Q150,201 300,205 Q450,201 600,205 Q750,201 900,205 Q1050,201 1200,205 Q1320,201 1400,205"/>
+    </g>
+    <!-- Mist layer -->
+    <rect x="0" y="125" width="1400" height="55" fill="url(#mist)" opacity="0.8"/>
+    <!-- Label -->
+    <text x="700" y="108" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="13" fill="rgba(200,220,180,0.45)" letter-spacing="4" font-style="italic">Munnar · 1,600m above sea level</text>
+  </svg>
+</div>
+
+<!-- STAYS -->
+<section>
+  <div class="section-label">Where to Sleep</div>
+  <div class="section-title">Budget Stays <em>That Actually Deliver</em></div>
+
+  <div class="stays-grid">
+
+    <div class="stay-card mountains">
+      <div class="stay-location">Munnar · Days 3–4</div>
+      <div class="stay-name">Zostel Munnar</div>
+      <div class="stay-price">₹600–800 <span>/ dorm bed</span></div>
+      <div class="stay-rating">
+        <span class="stars">★★★★</span>
+        <span>4.2 · 1,867 reviews</span>
+      </div>
+      <div class="stay-note">2nd Mile, Pallivasal. Staff organises vehicles, arranges local tips. Good food on-site. Book ahead. Community jam sessions most nights.</div>
+    </div>
+
+    <div class="stay-card mountains">
+      <div class="stay-location">Munnar · Budget Alt</div>
+      <div class="stay-name">Local Homestays</div>
+      <div class="stay-price">₹500–700 <span>/ room</span></div>
+      <div class="stay-rating">
+        <span class="stars">★★★★</span>
+        <span>Walk-in · No booking needed</span>
+      </div>
+      <div class="stay-note">Pallivasal and Mattupetty areas have family homestays you can find by just asking locals. Negotiable offline. Often includes breakfast. More authentic, less social.</div>
+    </div>
+
+    <div class="stay-card beach">
+      <div class="stay-location">Varkala · Days 5–6</div>
+      <div class="stay-name">Hope Hostels Varkala</div>
+      <div class="stay-price">₹600–800 <span>/ dorm bed</span></div>
+      <div class="stay-rating">
+        <span class="stars">★★★★</span>
+        <span>4.3 · 1,069 reviews</span>
+      </div>
+      <div class="stay-note">Helipad Road, right on the cliff. 4-bed and 6-bed AC/non-AC dorms. Kitchen access. 10-min walk to beach. Great social vibe. One reviewer stayed an extra week because of it.</div>
+    </div>
+
+    <div class="stay-card beach">
+      <div class="stay-location">Varkala · Budget Alt</div>
+      <div class="stay-name">Cliff Guesthouses</div>
+      <div class="stay-price">₹400–700 <span>/ dorm bed</span></div>
+      <div class="stay-rating">
+        <span class="stars">★★★</span>
+        <span>Walk-in · Negotiate</span>
+      </div>
+      <div class="stay-note">Many small guesthouses sit just off the North Cliff — walk-in rates are usually ₹100–₹200 cheaper than online. Ask at reception, pay in cash.</div>
+    </div>
+
+    <div class="stay-card mountains2">
+      <div class="stay-location">Ooty · Days 8–9</div>
+      <div class="stay-name">Zostel Ooty</div>
+      <div class="stay-price">₹700–1000 <span>/ dorm bed</span></div>
+      <div class="stay-rating">
+        <span class="stars">★★★★★</span>
+        <span>4.7 · 8,564 reviews — best on route</span>
+      </div>
+      <div class="stay-note">217 Dasaprakash Rd, Fern Hill. 600m from bus stand. Beautiful colonial building. Hill views from rooms. Bonfire nights. Home-cooked food. Genuinely the best-rated Zostel on this circuit.</div>
+    </div>
+
+    <div class="stay-card mountains2">
+      <div class="stay-location">Day 7 Break · Coimbatore</div>
+      <div class="stay-name">Budget Lodge</div>
+      <div class="stay-price">₹500–700 <span>/ room</span></div>
+      <div class="stay-rating">
+        <span class="stars">★★★</span>
+        <span>Walk-in near bus stand</span>
+      </div>
+      <div class="stay-note">If you can't finish the Varkala→Ooty stretch in one day (you probably can't comfortably), Coimbatore has tons of cheap lodges near the bus/railway station. Walk-in only.</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VARKALA CLIFF SUNSET PANORAMA -->
+<div class="scene-banner">
+  <svg viewBox="0 0 1400 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="seaSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1a0c05" stop-opacity="0.1"/>
+        <stop offset="100%" stop-color="#0e1a24" stop-opacity="0.5"/>
+      </linearGradient>
+      <radialGradient id="sunGlow" cx="65%" cy="45%" r="25%">
+        <stop offset="0%" stop-color="rgba(232,120,14,0.22)"/>
+        <stop offset="60%" stop-color="rgba(196,58,26,0.08)"/>
+        <stop offset="100%" stop-color="transparent"/>
+      </radialGradient>
+      <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0e4a6a"/>
+        <stop offset="100%" stop-color="#061824"/>
+      </linearGradient>
+      <linearGradient id="cliffGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#6b2a1a"/>
+        <stop offset="100%" stop-color="#3d1208"/>
+      </linearGradient>
+    </defs>
+    <!-- Sea -->
+    <rect x="0" y="0" width="1400" height="220" fill="url(#seaGrad)" opacity="0.6"/>
+    <!-- Sun glow -->
+    <rect x="0" y="0" width="1400" height="220" fill="url(#sunGlow)"/>
+    <!-- Horizon shimmer -->
+    <path d="M0,130 Q200,125 400,128 Q700,122 1000,127 Q1200,124 1400,126 L1400,135 Q1100,132 900,135 Q600,130 300,135 Q150,132 0,134Z" fill="rgba(232,154,14,0.12)"/>
+    <!-- Sea waves -->
+    <g opacity="0.35" fill="none" stroke="rgba(100,180,220,0.5)" stroke-width="1">
+      <path d="M0,155 Q70,150 140,155 Q210,160 280,155 Q350,150 420,155 Q490,160 560,155 Q630,150 700,155 Q770,160 840,155 Q910,150 980,155 Q1050,160 1120,155 Q1190,150 1260,155 Q1330,160 1400,155"/>
+      <path d="M0,168 Q100,163 200,168 Q300,173 400,168 Q500,163 600,168 Q700,173 800,168 Q900,163 1000,168 Q1100,173 1200,168 Q1300,163 1400,168"/>
+      <path d="M0,180 Q120,175 240,180 Q360,185 480,180 Q600,175 720,180 Q840,185 960,180 Q1080,175 1200,180 Q1320,185 1400,180"/>
+    </g>
+    <!-- Cliff left -->
+    <path d="M0,220 L0,80 Q30,70 60,85 Q80,95 90,120 Q100,140 120,155 Q150,170 180,180 Q220,190 250,200 Q280,210 300,220Z" fill="url(#cliffGrad)" opacity="0.85"/>
+    <!-- Cliff right -->
+    <path d="M1400,220 L1400,95 Q1370,82 1340,98 Q1310,110 1295,135 Q1280,155 1260,168 Q1240,180 1210,190 Q1180,200 1150,210 Q1120,218 1100,220Z" fill="url(#cliffGrad)" opacity="0.75"/>
+    <!-- Temple on cliff top right -->
+    <g transform="translate(1350,88)" opacity="0.7">
+      <rect x="-10" y="0" width="20" height="15" fill="#3d1208"/>
+      <rect x="-7" y="-8" width="14" height="9" fill="#521a0c"/>
+      <rect x="-5" y="-14" width="10" height="7" fill="#5c2010"/>
+      <rect x="-3" y="-19" width="6" height="6" fill="#662212"/>
+      <ellipse cx="0" cy="-21" rx="3" ry="4" fill="#c8901a"/>
+    </g>
+    <!-- Sun disc -->
+    <circle cx="920" cy="68" r="18" fill="rgba(232,154,14,0.55)"/>
+    <circle cx="920" cy="68" r="12" fill="rgba(245,185,58,0.7)"/>
+    <!-- Reflection on water -->
+    <path d="M900,135 L920,220 L940,135" fill="rgba(232,154,14,0.08)"/>
+    <!-- Horizon label -->
+    <text x="700" y="108" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="13" fill="rgba(232,200,160,0.45)" letter-spacing="4" font-style="italic">Varkala · Arabian Sea · Sunset</text>
+  </svg>
+</div>
+
+<!-- FOOD -->
+<section>
+  <!-- Decorative spice wheel (left side) -->
+  <svg style="position:absolute;left:-20px;top:60px;width:140px;opacity:0.06;pointer-events:none;z-index:0" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="70" cy="70" r="65" fill="none" stroke="#e89a0e" stroke-width="2"/>
+    <circle cx="70" cy="70" r="45" fill="none" stroke="#e89a0e" stroke-width="1.5"/>
+    <circle cx="70" cy="70" r="20" fill="#e89a0e"/>
+    <line x1="70" y1="5" x2="70" y2="135" stroke="#e89a0e" stroke-width="1"/>
+    <line x1="5" y1="70" x2="135" y2="70" stroke="#e89a0e" stroke-width="1"/>
+    <line x1="24" y1="24" x2="116" y2="116" stroke="#e89a0e" stroke-width="1"/>
+    <line x1="116" y1="24" x2="24" y2="116" stroke="#e89a0e" stroke-width="1"/>
+  </svg>
+  <div class="section-label">Where to Eat</div>
+  <div class="section-title">Food That Won't <em>Wreck Your Budget</em></div>
+
+  <table class="food-table">
+    <thead>
+      <tr>
+        <th>Spot / Style</th>
+        <th>Location</th>
+        <th>Price Range</th>
+        <th>Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <div class="food-name">Saravana Bhavan / Local Darshini</div>
+          <div class="food-loc">Everywhere on route</div>
+        </td>
+        <td style="color:var(--text-muted);font-size:12px;">All stops</td>
+        <td class="food-price">₹60–₹120</td>
+        <td><span class="food-type">South Indian breakfast</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="food-name">Kerala Sadya / Meals Hotels</div>
+          <div class="food-loc">Palakkad, Munnar, Varkala</div>
+        </td>
+        <td style="color:var(--text-muted);font-size:12px;">Palakkad · Munnar</td>
+        <td class="food-price">₹100–₹150</td>
+        <td><span class="food-type">Unlimited Kerala meals</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="food-name">Roadside Tea Stalls</div>
+          <div class="food-loc">Every 3km on mountain roads</div>
+        </td>
+        <td style="color:var(--text-muted);font-size:12px;">Munnar · Ooty</td>
+        <td class="food-price">₹10–₹30</td>
+        <td><span class="food-type">Tea + snacks</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="food-name">Seafood Stalls (Beach Market)</div>
+          <div class="food-loc">Near Varkala Cliff base</div>
+        </td>
+        <td style="color:var(--text-muted);font-size:12px;">Varkala</td>
+        <td class="food-price">₹80–₹180</td>
+        <td><span class="food-type">Grilled fish · Prawns</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="food-name">Darjeeling Café</div>
+          <div class="food-loc">North Cliff Road, Varkala</div>
+        </td>
+        <td style="color:var(--text-muted);font-size:12px;">Varkala</td>
+        <td class="food-price">₹150–₹300</td>
+        <td><span class="food-type">Café · 3.6★ · Lunch only</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="food-name">Tamil Mess (Parotta + Salna)</div>
+          <div class="food-loc">Coimbatore + Ooty</div>
+        </td>
+        <td style="color:var(--text-muted);font-size:12px;">Coimbatore · Ooty</td>
+        <td class="food-price">₹60–₹120</td>
+        <td><span class="food-type">Tamil street food</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="food-name">Ooty Bakeries (Heritage)</div>
+          <div class="food-loc">Old Ooty market area</div>
+        </td>
+        <td style="color:var(--text-muted);font-size:12px;">Ooty</td>
+        <td class="food-price">₹20–₹80</td>
+        <td><span class="food-type">Baked goods · Colonial era</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="food-name">Zostel Dining (Munnar + Ooty)</div>
+          <div class="food-loc">Zostel Munnar · Zostel Ooty</div>
+        </td>
+        <td style="color:var(--text-muted);font-size:12px;">Munnar · Ooty</td>
+        <td class="food-price">₹120–₹200</td>
+        <td><span class="food-type">In-house · Hygienic · Good</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:24px; display:grid; grid-template-columns: repeat(3,1fr); gap:12px;">
+    <div style="background:var(--bg2); border:1px solid var(--border); border-radius:4px; padding:16px;">
+      <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">Breakfast</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--gold);">₹50–80</div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Idli, dosa, vada + chai</div>
+    </div>
+    <div style="background:var(--bg2); border:1px solid var(--border); border-radius:4px; padding:16px;">
+      <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">Lunch</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--gold);">₹100–150</div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Full plate Kerala/Tamil meals</div>
+    </div>
+    <div style="background:var(--bg2); border:1px solid var(--border); border-radius:4px; padding:16px;">
+      <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">Dinner</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--gold);">₹120–200</div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Street food / hostel dining</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:12px;font-size:12px;color:var(--text-muted);">Daily food spend: <strong style="color:var(--gold)">₹300–430</strong> — easily achievable if you avoid Instagram cafes</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- NILGIRIS MIST PANORAMA -->
+<div class="scene-banner">
+  <svg viewBox="0 0 1400 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="nilgiriSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0c1208" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#0c1208" stop-opacity="0.4"/>
+      </linearGradient>
+      <linearGradient id="nilgiriHill1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#2a4a1a"/>
+        <stop offset="100%" stop-color="#162a0c"/>
+      </linearGradient>
+      <linearGradient id="nilgiriHill2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1a3a10"/>
+        <stop offset="100%" stop-color="#0c1e08"/>
+      </linearGradient>
+      <linearGradient id="mist2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="rgba(200,215,200,0)"/>
+        <stop offset="50%" stop-color="rgba(200,215,200,0.15)"/>
+        <stop offset="100%" stop-color="rgba(200,215,200,0)"/>
+      </linearGradient>
+    </defs>
+    <!-- Distant peaks -->
+    <path d="M0,120 Q60,75 130,90 Q200,55 280,78 Q360,45 450,68 Q540,38 630,62 Q720,30 810,55 Q880,35 960,58 Q1040,38 1130,62 Q1210,42 1290,60 Q1350,48 1400,58 L1400,200 L0,200Z" fill="url(#nilgiriHill2)" opacity="0.55"/>
+    <!-- Mid range -->
+    <path d="M0,145 Q100,115 200,128 Q330,100 460,120 Q580,105 700,122 Q820,108 940,124 Q1060,110 1180,126 Q1300,112 1400,122 L1400,200 L0,200Z" fill="url(#nilgiriHill1)" opacity="0.75"/>
+    <!-- Mist layers -->
+    <rect x="0" y="108" width="1400" height="40" fill="url(#mist2)"/>
+    <rect x="0" y="130" width="1400" height="30" fill="url(#mist2)" opacity="0.7"/>
+    <!-- Foreground eucalyptus silhouettes -->
+    <g fill="#0c1e06" opacity="0.8">
+      <!-- Left trees -->
+      <ellipse cx="45" cy="162" rx="12" ry="35"/>
+      <rect x="42" y="162" width="6" height="38"/>
+      <ellipse cx="80" cy="155" rx="10" ry="40"/>
+      <rect x="77" y="155" width="6" height="45"/>
+      <ellipse cx="115" cy="160" rx="9" ry="32"/>
+      <rect x="112" y="160" width="5" height="40"/>
+      <!-- Right trees -->
+      <ellipse cx="1285" cy="158" rx="11" ry="36"/>
+      <rect x="1282" y="158" width="6" height="42"/>
+      <ellipse cx="1320" cy="153" rx="10" ry="40"/>
+      <rect x="1317" y="153" width="6" height="47"/>
+      <ellipse cx="1355" cy="160" rx="9" ry="33"/>
+      <rect x="1352" y="160" width="5" height="40"/>
+    </g>
+    <!-- Label -->
+    <text x="700" y="98" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="13" fill="rgba(180,210,180,0.4)" letter-spacing="4" font-style="italic">Ooty · Nilgiri Hills · 2,240m</text>
+  </svg>
+</div>
+
+<!-- SCENIC SPOTS -->
+<section>
+  <!-- Large kolam watermark -->
+  <svg class="kolam-watermark" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="160" cy="160" r="155" fill="none" stroke="#e89a0e" stroke-width="2"/>
+    <circle cx="160" cy="160" r="120" fill="none" stroke="#e89a0e" stroke-width="1.5"/>
+    <circle cx="160" cy="160" r="85" fill="none" stroke="#e89a0e" stroke-width="1.5"/>
+    <circle cx="160" cy="160" r="50" fill="none" stroke="#e89a0e" stroke-width="1.5"/>
+    <circle cx="160" cy="160" r="18" fill="#e89a0e"/>
+    <!-- 12-petal lotus outer -->
+    <g transform="translate(160,160)">
+      <ellipse cx="0" cy="-120" rx="14" ry="36" fill="#e89a0e" transform="rotate(0)"/>
+      <ellipse cx="0" cy="-120" rx="14" ry="36" fill="#c43a1a" transform="rotate(30)"/>
+      <ellipse cx="0" cy="-120" rx="14" ry="36" fill="#e89a0e" transform="rotate(60)"/>
+      <ellipse cx="0" cy="-120" rx="14" ry="36" fill="#c43a1a" transform="rotate(90)"/>
+      <ellipse cx="0" cy="-120" rx="14" ry="36" fill="#e89a0e" transform="rotate(120)"/>
+      <ellipse cx="0" cy="-120" rx="14" ry="36" fill="#c43a1a" transform="rotate(150)"/>
+      <ellipse cx="0" cy="-120" rx="14" ry="36" fill="#e89a0e" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-120" rx="14" ry="36" fill="#c43a1a" transform="rotate(210)"/>
+      <ellipse cx="0" cy="-120" rx="14" ry="36" fill="#e89a0e" transform="rotate(240)"/>
+      <ellipse cx="0" cy="-120" rx="14" ry="36" fill="#c43a1a" transform="rotate(270)"/>
+      <ellipse cx="0" cy="-120" rx="14" ry="36" fill="#e89a0e" transform="rotate(300)"/>
+      <ellipse cx="0" cy="-120" rx="14" ry="36" fill="#c43a1a" transform="rotate(330)"/>
+      <!-- Inner lotus -->
+      <ellipse cx="0" cy="-72" rx="9" ry="22" fill="#e89a0e" transform="rotate(0)"/>
+      <ellipse cx="0" cy="-72" rx="9" ry="22" fill="#c43a1a" transform="rotate(45)"/>
+      <ellipse cx="0" cy="-72" rx="9" ry="22" fill="#e89a0e" transform="rotate(90)"/>
+      <ellipse cx="0" cy="-72" rx="9" ry="22" fill="#c43a1a" transform="rotate(135)"/>
+      <ellipse cx="0" cy="-72" rx="9" ry="22" fill="#e89a0e" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-72" rx="9" ry="22" fill="#c43a1a" transform="rotate(225)"/>
+      <ellipse cx="0" cy="-72" rx="9" ry="22" fill="#e89a0e" transform="rotate(270)"/>
+      <ellipse cx="0" cy="-72" rx="9" ry="22" fill="#c43a1a" transform="rotate(315)"/>
+      <!-- Cross lines -->
+      <line x1="-155" y1="0" x2="155" y2="0" stroke="#e89a0e" stroke-width="1"/>
+      <line x1="0" y1="-155" x2="0" y2="155" stroke="#e89a0e" stroke-width="1"/>
+      <line x1="-110" y1="-110" x2="110" y2="110" stroke="#e89a0e" stroke-width="0.8"/>
+      <line x1="110" y1="-110" x2="-110" y2="110" stroke="#e89a0e" stroke-width="0.8"/>
+    </g>
+  </svg>
+  <div class="section-label">Don't Miss</div>
+  <div class="section-title">Scenic Spots <em>Worth Stopping For</em></div>
+
+  <div class="scenic-grid">
+
+    <div class="scenic-card">
+      <div class="scenic-rank">1</div>
+      <div class="scenic-tag c-green">🌿 Munnar</div>
+      <div class="scenic-name">Munnar–Top Station Road</div>
+      <div class="scenic-desc">The drive itself. 34km of tea estates, rolling mist, and viewpoints that have no names but deserve them. Don't rush this.</div>
+      <div class="scenic-when">🕕 5:30–8:00 AM · Free</div>
+    </div>
+
+    <div class="scenic-card">
+      <div class="scenic-rank">2</div>
+      <div class="scenic-tag c-teal">🌊 Varkala</div>
+      <div class="scenic-name">Varkala Cliff at Sunset</div>
+      <div class="scenic-desc">Red laterite cliffs above the Arabian Sea. The sun drops in layers. The same view costs ₹400 from a café or ₹0 from the path. Your call.</div>
+      <div class="scenic-when">🕕 5:30–7:00 PM · Free</div>
+    </div>
+
+    <div class="scenic-card">
+      <div class="scenic-rank">3</div>
+      <div class="scenic-tag c-rust">⛰️ Ooty</div>
+      <div class="scenic-name">Doddabetta before 10 AM</div>
+      <div class="scenic-desc">2,637m. Highest in Nilgiris. Fog comes in fast — arrive before 9:30. Clear days give you Karnataka border visibility.</div>
+      <div class="scenic-when">🕗 8:00–10:00 AM · ₹20 entry</div>
+    </div>
+
+    <div class="scenic-card">
+      <div class="scenic-rank">4</div>
+      <div class="scenic-tag c-green">🏔️ Drive</div>
+      <div class="scenic-name">Mettupalayam Ghat Road</div>
+      <div class="scenic-desc">36 hairpin bends. The approach into the Nilgiris from the plains below. Morning light through the eucalyptus forest.</div>
+      <div class="scenic-when">☀️ Morning drive only · Never at night</div>
+    </div>
+
+    <div class="scenic-card">
+      <div class="scenic-rank">5</div>
+      <div class="scenic-tag c-teal">🌊 Varkala</div>
+      <div class="scenic-name">Kappil Beach + Backwater</div>
+      <div class="scenic-desc">15km from Varkala. A narrow strip of land between the Arabian Sea and a backwater lake. Almost completely empty. Genuinely stunning.</div>
+      <div class="scenic-when">🕙 Any time · Free</div>
+    </div>
+
+    <div class="scenic-card">
+      <div class="scenic-rank">6</div>
+      <div class="scenic-tag c-gold">💧 Palakkad</div>
+      <div class="scenic-name">Malampuzha Cable Car</div>
+      <div class="scenic-desc">The reservoir stretches for miles. The Rock Garden is by Nek Chand himself. Less crowded on weekdays. The cable car view is worth the ₹60.</div>
+      <div class="scenic-when">🕙 10 AM–8 PM · ₹60 entry + cable car</div>
+    </div>
+
+    <div class="scenic-card">
+      <div class="scenic-rank">7</div>
+      <div class="scenic-tag c-green">🌿 Munnar</div>
+      <div class="scenic-name">Mattupetty Dam at 4 PM</div>
+      <div class="scenic-desc">The reservoir mirrors the sky. Cow silhouettes. No one's in a hurry. A ₹20 chai here hits harder than any view you'll pay ₹200 to see.</div>
+      <div class="scenic-when">🕓 4:00–6:00 PM · Free to view</div>
+    </div>
+
+    <div class="scenic-card">
+      <div class="scenic-rank">8</div>
+      <div class="scenic-tag c-rust">🏰 Palakkad</div>
+      <div class="scenic-name">Palakkad Fort + Moat</div>
+      <div class="scenic-desc">The moat is full of turtles. An 18th-century laterite fort with a temple inside. Underrated. Entry ₹25, open till 5:30 PM.</div>
+      <div class="scenic-when">🕙 8 AM–5:30 PM · ₹25</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BUDGET -->
+<section>
+  <!-- Banana leaf left watermark -->
+  <svg style="position:absolute;left:-40px;bottom:20px;width:200px;opacity:0.05;pointer-events:none;z-index:0;transform:rotate(-15deg)" viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100,10 C65,50 20,110 30,200 C40,290 72,350 100,390 C128,350 160,290 170,200 C180,110 135,50 100,10Z" fill="#42aa56"/>
+    <path d="M100,10 L100,390" stroke="#2d7a3a" stroke-width="5"/>
+    <path d="M100,60 L55,130" stroke="#2d7a3a" stroke-width="2" opacity="0.7"/>
+    <path d="M100,90 L148,155" stroke="#2d7a3a" stroke-width="2" opacity="0.7"/>
+    <path d="M100,130 L48,195" stroke="#2d7a3a" stroke-width="2" opacity="0.7"/>
+    <path d="M100,160 L152,222" stroke="#2d7a3a" stroke-width="2" opacity="0.7"/>
+    <path d="M100,200 L50,260" stroke="#2d7a3a" stroke-width="2" opacity="0.7"/>
+    <path d="M100,230 L150,288" stroke="#2d7a3a" stroke-width="2" opacity="0.7"/>
+    <path d="M100,265 L55,320" stroke="#2d7a3a" stroke-width="2" opacity="0.7"/>
+    <path d="M100,295 L148,348" stroke="#2d7a3a" stroke-width="2" opacity="0.7"/>
+  </svg>
+  <div class="section-label">The Money Part</div>
+  <div class="section-title">Real <em>Cost Breakdown</em></div>
+
+  <div class="budget-grid">
+
+    <div class="budget-item">
+      <div class="budget-cat">Train / Long Transport</div>
+      <div class="budget-range"><span class="rupee">₹</span>3,000 – 7,000</div>
+      <div class="budget-bar-track"><div class="budget-bar-fill" style="width:60%"></div></div>
+      <div class="budget-note">Train Guwahati → Palakkad + return. Book 60 days ahead on IRCTC. Sleeper class is fine for this route length.</div>
+    </div>
+
+    <div class="budget-item">
+      <div class="budget-cat">Fuel (Per Person, Split)</div>
+      <div class="budget-range"><span class="rupee">₹</span>1,500 – 2,500</div>
+      <div class="budget-bar-track"><div class="budget-bar-fill" style="width:35%"></div></div>
+      <div class="budget-note">~900km total loop. Petrol ~₹100/L, ~15km/L. Total fuel ~₹6,000. Split by headcount. 3 people = ₹2,000 each.</div>
+    </div>
+
+    <div class="budget-item">
+      <div class="budget-cat">Stays (8 nights)</div>
+      <div class="budget-range"><span class="rupee">₹</span>2,000 – 4,000</div>
+      <div class="budget-bar-track"><div class="budget-bar-fill" style="width:45%"></div></div>
+      <div class="budget-note">2 nights Munnar, 2 nights Varkala, optional 1 night Coimbatore, 2 nights Ooty. Dorm beds ₹600–₹1,000 per night.</div>
+    </div>
+
+    <div class="budget-item">
+      <div class="budget-cat">Food (10 days)</div>
+      <div class="budget-range"><span class="rupee">₹</span>3,000 – 5,000</div>
+      <div class="budget-bar-track"><div class="budget-bar-fill" style="width:55%"></div></div>
+      <div class="budget-note">₹300–₹500/day eating at local mess, road stalls, hostels. Only goes above ₹500/day if you eat at cliff cafes every meal.</div>
+    </div>
+
+    <div class="budget-item">
+      <div class="budget-cat">Entry Fees + Misc</div>
+      <div class="budget-range"><span class="rupee">₹</span>500 – 1,500</div>
+      <div class="budget-bar-track"><div class="budget-bar-fill" style="width:25%"></div></div>
+      <div class="budget-note">Fort ₹25, dam ₹60, Top Station ₹20, Doddabetta ₹20, Ooty Lake ₹25. Most natural spots are free or under ₹50.</div>
+    </div>
+
+    <div class="budget-item">
+      <div class="budget-cat">Buffer / Misc</div>
+      <div class="budget-range"><span class="rupee">₹</span>500 – 1,000</div>
+      <div class="budget-bar-track"><div class="budget-bar-fill" style="width:20%"></div></div>
+      <div class="budget-note">Unexpected tolls, a splurge meal, tea from roadside stalls every hour (worth it), one spontaneous activity.</div>
+    </div>
+
+  </div>
+
+  <div class="budget-total">
+    <div>
+      <div class="budget-total-label">Total per person</div>
+      <div class="budget-total-amount">₹10K–18K</div>
+    </div>
+    <div class="budget-total-note">
+      Realistic sweet spot is <strong style="color:var(--gold)">₹12,000–₹14,000</strong> per person — includes everything from train to snacks. Less if you've got 4 people splitting fuel. More if you stop at cliff cafes twice a day (don't).
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<div class="spice-band"></div>
+
+<!-- SMART TIPS -->
+<section>
+  <!-- Spice cluster watermark top-right -->
+  <svg style="position:absolute;right:0;top:20px;width:160px;opacity:0.05;pointer-events:none;z-index:0" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+    <!-- Cardamom pods -->
+    <ellipse cx="50" cy="80" rx="12" ry="28" fill="#42aa56" transform="rotate(-20 50 80)"/>
+    <ellipse cx="80" cy="60" rx="12" ry="28" fill="#42aa56" transform="rotate(10 80 60)"/>
+    <ellipse cx="110" cy="85" rx="12" ry="28" fill="#42aa56" transform="rotate(30 110 85)"/>
+    <ellipse cx="65" cy="110" rx="12" ry="28" fill="#42aa56" transform="rotate(-10 65 110)"/>
+    <!-- Star anise -->
+    <g transform="translate(95,45)">
+      <line x1="0" y1="-18" x2="0" y2="18" stroke="#c43a1a" stroke-width="2"/>
+      <line x1="-18" y1="0" x2="18" y2="0" stroke="#c43a1a" stroke-width="2"/>
+      <line x1="-13" y1="-13" x2="13" y2="13" stroke="#c43a1a" stroke-width="2"/>
+      <line x1="13" y1="-13" x2="-13" y2="13" stroke="#c43a1a" stroke-width="2"/>
+      <circle cx="0" cy="0" r="5" fill="#c43a1a"/>
+      <circle cx="0" cy="-18" r="3" fill="#c43a1a"/>
+      <circle cx="18" cy="0" r="3" fill="#c43a1a"/>
+      <circle cx="0" cy="18" r="3" fill="#c43a1a"/>
+      <circle cx="-18" cy="0" r="3" fill="#c43a1a"/>
+      <circle cx="13" cy="-13" r="3" fill="#c43a1a"/>
+      <circle cx="13" cy="13" r="3" fill="#c43a1a"/>
+      <circle cx="-13" cy="-13" r="3" fill="#c43a1a"/>
+      <circle cx="-13" cy="13" r="3" fill="#c43a1a"/>
+    </g>
+  </svg>
+  <div class="section-label">Don't Mess This Up</div>
+  <div class="section-title">Smart <em>Travel Notes</em></div>
+
+  <div class="tips-grid">
+
+    <div class="tip-card">
+      <div class="tip-icon">🗺️</div>
+      <div class="tip-title">Book Only the First Stay</div>
+      <div class="tip-text">Book Zostel Munnar in advance — it fills up fast. For Varkala and Ooty, walk in and negotiate. Kerala guesthouse owners will always drop the price by ₹100–₹200 for walk-ins paying cash.</div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-icon">⛽</div>
+      <div class="tip-title">Fuel Split Protocol</div>
+      <div class="tip-text">Agree on the split before leaving — not when you're standing at the petrol pump. Collect ₹300–₹400 per person at each stop. Prevents the "I'll pay you back later" situation that ends friendships.</div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-icon">📵</div>
+      <div class="tip-title">Download Offline Maps</div>
+      <div class="tip-text">Munnar hills and the Ooty ghats have patchy signal. Download the entire offline region in Google Maps or Maps.me before leaving Palakkad. This is not optional.</div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-icon">🕐</div>
+      <div class="tip-title">Start Every Drive Early</div>
+      <div class="tip-text">Mountain roads and ghat sections should be driven in daylight. Leave by 7–8 AM on every drive day. Leaving at 10 AM "because breakfast" turns a 4-hr drive into a 7-hr ordeal.</div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-icon">💵</div>
+      <div class="tip-title">Carry Cash Always</div>
+      <div class="tip-text">Top Station, Echo Point, Kappil Beach, temple entries — all cash only. Network is bad at scenic spots. Keep ₹500–₹1,000 in small notes at all times. ATMs dry up fast near hill stations.</div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-icon">🌧️</div>
+      <div class="tip-title">Timing: Oct–Mar is ideal</div>
+      <div class="tip-text">Monsoon (June–Sep) makes Munnar misty and beautiful but roads are risky. Nov–Feb is best — cool, clear, crowded at weekends. If going in peak season, book Zostel Munnar and Ooty 2 weeks ahead.</div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-icon">🍽️</div>
+      <div class="tip-title">Eat Where Trucks Stop</div>
+      <div class="tip-text">The best roadside meals on any Indian highway are at the dhabas where trucks park. If there are 8 trucks outside, the food is good and ₹80 a plate. If it has fairy lights and a QR code menu, keep driving.</div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-icon">📷</div>
+      <div class="tip-title">The Road is the Content</div>
+      <div class="tip-text">Don't over-plan paid activities. The best moments on this trip — Munnar mist at 6 AM, pulling over randomly on the ghat road, a ₹20 chai at a nameless tea stall — cost nothing and can't be booked.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <!-- Kolam footer motif -->
+  <svg width="200" height="50" viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto 24px;opacity:0.4">
+    <circle cx="100" cy="25" r="18" fill="none" stroke="rgba(232,154,14,0.8)" stroke-width="1.2"/>
+    <circle cx="100" cy="25" r="10" fill="none" stroke="rgba(232,154,14,0.6)" stroke-width="1"/>
+    <circle cx="100" cy="25" r="3" fill="rgba(232,154,14,0.9)"/>
+    <!-- Petals -->
+    <ellipse cx="100" cy="5" rx="3.5" ry="8" fill="rgba(232,154,14,0.5)" transform="rotate(0 100 25)"/>
+    <ellipse cx="100" cy="5" rx="3.5" ry="8" fill="rgba(196,58,26,0.4)" transform="rotate(45 100 25)"/>
+    <ellipse cx="100" cy="5" rx="3.5" ry="8" fill="rgba(232,154,14,0.5)" transform="rotate(90 100 25)"/>
+    <ellipse cx="100" cy="5" rx="3.5" ry="8" fill="rgba(196,58,26,0.4)" transform="rotate(135 100 25)"/>
+    <ellipse cx="100" cy="5" rx="3.5" ry="8" fill="rgba(232,154,14,0.5)" transform="rotate(180 100 25)"/>
+    <ellipse cx="100" cy="5" rx="3.5" ry="8" fill="rgba(196,58,26,0.4)" transform="rotate(225 100 25)"/>
+    <ellipse cx="100" cy="5" rx="3.5" ry="8" fill="rgba(232,154,14,0.5)" transform="rotate(270 100 25)"/>
+    <ellipse cx="100" cy="5" rx="3.5" ry="8" fill="rgba(196,58,26,0.4)" transform="rotate(315 100 25)"/>
+    <!-- Side dots -->
+    <circle cx="65" cy="25" r="2.5" fill="rgba(232,154,14,0.6)"/>
+    <circle cx="135" cy="25" r="2.5" fill="rgba(232,154,14,0.6)"/>
+    <circle cx="52" cy="25" r="1.5" fill="rgba(232,154,14,0.4)"/>
+    <circle cx="148" cy="25" r="1.5" fill="rgba(232,154,14,0.4)"/>
+    <!-- Chevron accents -->
+    <path d="M20,25 L35,18 L35,32 Z" fill="rgba(196,58,26,0.3)"/>
+    <path d="M180,25 L165,18 L165,32 Z" fill="rgba(196,58,26,0.3)"/>
+  </svg>
+  <strong>The Loop That Cooks.</strong>
+  Mountains → Sea → Mountains → Home. 10 days, one loop, no backtracking. ₹10K–18K realistic.<br><br>
+  Palakkad · Munnar · Varkala · Ooty · Palakkad &nbsp;·&nbsp; ~900–1100km total
+  <div style="margin-top: 28px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(154,138,114,0.45);">Made by Ren</div>
+</footer>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.body.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / docHeight) * 100;
+    document.getElementById('progressBar').style.width = progress + '%';
+  });
+
+  // Day card toggle
+  function toggleDay(card) {
+    const body = card.querySelector('.day-body');
+    const isOpen = body.classList.contains('open');
+    
+    // Close all
+    document.querySelectorAll('.day-body').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.day-card').forEach(c => c.classList.remove('open'));
+    
+    // Open clicked if it was closed
+    if (!isOpen) {
+      body.classList.add('open');
+      card.classList.add('open');
+    }
+  }
+
+  // Animate budget bars on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.budget-bar-fill').forEach(bar => {
+          const w = bar.style.width;
+          bar.style.width = '0%';
+          setTimeout(() => { bar.style.width = w; }, 100);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.budget-grid').forEach(el => observer.observe(el));
+
+  // Open first day by default
+  document.querySelector('.day-card').click();
+</script>
+
+</body>
+</html>
